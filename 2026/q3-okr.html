@@ -373,13 +373,6 @@
 </head>
 <body>
 
-  <!-- STATUS BANNER — top of page -->
-  <div class="status-banner" id="status-banner">
-    <span class="status-dot"></span>
-    <span class="status-text"><strong>Work in progress</strong> — target to finalize everything end of Jun. Main POC is @Momo (Monika Halim).</span>
-    <button class="status-dismiss" onclick="dismissStatus()" title="Dismiss">×</button>
-  </div>
-
   <div class="hero">
     <h1>Rider UX Team — <span>OKR Q3 2026</span></h1>
     <p class="hero-sub">Every initiative here moves us closer to becoming the preferred app for every rider.</p>
@@ -390,7 +383,7 @@
       <div class="stats-pill">
         <strong>5</strong> Objectives
         <span class="stats-sep">·</span>
-        <strong>14</strong> Key Results
+        <strong>18</strong> Key Results
         <span class="stats-sep">·</span>
         Updated 10.06.2026
       </div>
@@ -403,7 +396,6 @@
     <button class="nav-btn" data-o="3" onclick="goTo('o3',this)"><span class="dot o3"></span>Research</button>
     <button class="nav-btn" data-o="4" onclick="goTo('o4',this)"><span class="dot o4"></span>Design System & Content</button>
     <button class="nav-btn" data-o="5" onclick="goTo('o5',this)"><span class="dot o5"></span>AI-native</button>
-    <button class="status-restore" id="status-restore" onclick="restoreStatus()" title="Show status"><span class="status-restore-dot"></span>WIP</button>
     <div class="nav-divider"></div>
     <button class="nav-toggle-all" id="toggle-all-btn" onclick="toggleAll()">Collapse all</button>
   </nav>
@@ -692,16 +684,6 @@
             <div class="meta-item"><span class="meta-key">POC</span><span class="meta-val poc">Aditya Patil · Astha Agarwal · Mercedes Maria Fiz</span></div>
           </div>
         </div>
-
-        <div class="kr-card o5">
-          <div class="kr-top">
-            <span class="kr-label">KR</span>
-            <span class="kr-text">Launch headcount monitoring & growth monitoring.</span>
-          </div>
-          <div class="kr-meta">
-            <div class="meta-item"><span class="meta-key">Deadline</span><span class="meta-val">Q3</span></div>
-          </div>
-        </div>
       </div></div>
 
       </div>
@@ -743,17 +725,6 @@
       const objectives = document.querySelectorAll('.objective');
       const anyOpen = [...objectives].some(o => !o.classList.contains('collapsed'));
       document.getElementById('toggle-all-btn').textContent = anyOpen ? 'Collapse all' : 'Expand all';
-    }
-
-    function dismissStatus() {
-      document.getElementById('status-banner').classList.add('hidden');
-      document.getElementById('status-restore').classList.add('visible');
-    }
-
-    function restoreStatus() {
-      document.getElementById('status-banner').classList.remove('hidden');
-      document.getElementById('status-restore').classList.remove('visible');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     const sections = ['o1','o2','o3','o4','o5'];
